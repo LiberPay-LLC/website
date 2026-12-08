@@ -1,0 +1,7 @@
+.solutions { padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+.sol { transition: background 0.35s; }
+.sol__ic { width: 34px; height: 34px; fill: none; stroke: var(--word); stroke-width: 1.4; margin-bottom: 30px; transition: stroke 0.3s; }
+.sol h3 { font: 500 23px/1.2 var(--font-text); letter-spacing: -0.03em; margin-bottom: 14px; }
+.sol p { font-size: 15px; color: var(--muted); flex: 1; }
+.sol:hover .sol__ic { stroke: var(--accent-text); }
+.sol .arrow { padding-bottom: 28px; }

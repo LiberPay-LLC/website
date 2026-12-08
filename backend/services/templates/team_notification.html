@@ -10,5 +10,10 @@
     <li><strong>Industry:</strong> {{ industry }}</li>
     <li><strong>Employee Count:</strong> {{ employee_count }}</li>
     <li><strong>Location:</strong> {{ location }}</li>
+    {% if job_title %}<li><strong>Job Title:</strong> {{ job_title }}</li>{% endif %}
+    {% if payment_method %}<li><strong>Payment Method:</strong> {{ payment_method }}</li>{% endif %}
+    {% if payroll_provider %}<li><strong>Payroll Provider:</strong> {{ payroll_provider }}</li>{% endif %}
+    {% if message %}<li><strong>Additional Information:</strong> {{ message }}</li>{% endif %}
+    {% if consent %}<li><strong>Consent to contact:</strong> Yes</li>{% endif %}
   </ul>
-{% endblock %} 
+{% endblock %}

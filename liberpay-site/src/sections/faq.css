@@ -1,0 +1,19 @@
+.faq { padding: clamp(100px, 14vh, 170px) 0; }
+.faq__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(40px, 6vw, 110px); align-items: start; }
+.faq__head { position: sticky; top: calc(var(--nav-h) + 30px); }
+.faq__head .sec-head__p { margin-top: 18px; }
+.faq__cta { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.faq__cta p { font: 500 19px var(--font-text); margin-bottom: 16px; letter-spacing: -0.02em; }
+.acc { border-top: 1px solid var(--line); }
+.acc__item { border-bottom: 1px solid var(--line); }
+.acc__item h3 { font: inherit; }
+.acc__item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; text-align: left; padding: 24px 0; font: 500 clamp(17px, 1.3vw, 20px)/1.35 var(--font-text); letter-spacing: -0.02em; transition: color 0.2s; }
+.acc__item button:hover { color: var(--ink-2); }
+.acc__item button::after { content: ''; flex: none; width: 13px; height: 13px; background:
+  linear-gradient(currentColor, currentColor) center/13px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center/1.5px 13px no-repeat; transition: transform 0.35s var(--ease); }
+.acc__item button[aria-expanded='true']::after { transform: rotate(45deg); color: var(--accent-text); }
+.acc__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease); }
+.acc__a > div { overflow: hidden; }
+.acc__a p { padding: 0 40px 26px 0; color: var(--muted); font-size: 15.5px; max-width: 720px; }
+.acc__item.open .acc__a { grid-template-rows: 1fr; }
+@media (max-width: 900px) { .faq__grid { grid-template-columns: 1fr; } .faq__head { position: static; } }

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <!-- painted before any CSS or script loads: no white flash between pages or languages -->
+  <style>
+    html { background: #050608; color-scheme: dark; }
+    body { transition: opacity 0.22s ease; }
+    html.lang-wait body, html.lang-leaving body { opacity: 0; }
+  </style>
+  <script>
+    // hide the page until the translation (and, after a language switch, the scroll position) is in place
+    (function () {
+      try {
+        var q = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('liberpay-lang') || navigator.language || 'en').toLowerCase();
+        if (!/^en/.test(q) && /^(pt|es)/.test(q) || sessionStorage.getItem('liberpay-scroll')) {
+          document.documentElement.classList.add('lang-wait');
+          setTimeout(function () { document.documentElement.classList.remove('lang-wait'); }, 2500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>LiberPay — Keep your payroll. Change how you pay your workforce.</title>
+  <meta name="description" content="LiberPay is a California-based financial technology company for salary distribution: a company dashboard, a Mastercard Salary Card and an employee mobile app. Keep your payroll provider." />
+  <meta property="og:title" content="LiberPay — Built for businesses. Designed for people." />
+  <meta property="og:description" content="Keep your payroll. Change how you pay your workforce." />
+  <meta property="og:image" content="%BASE_URL%img/card-front.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/img/card-front.png?v=e1d6ff8a" as="image" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ 1. HEADER & NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#home" aria-label="LiberPay — Home">
+      <img src="/img/logo-white.png" alt="LiberPay" width="1360" height="370" />
+    </a>
+
+    <div class="langs nav__langs" data-lang-switch role="group" aria-label="Language"></div>
+
+    <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+
+    <nav class="nav__menu" id="menu" aria-label="Main">
+      <ul class="nav__list">
+        <li><a href="#home">Home</a></li>
+        <li class="dd">
+          <button class="dd__toggle" aria-expanded="false">Solutions <i class="chev" aria-hidden="true"></i></button>
+          <ul class="dd__panel">
+            <li><a href="#salary-distribution"><b>Salary Distribution</b><small>The final step of payroll, simplified</small></a></li>
+            <li><a href="#salary-card"><b>LiberPay Salary Card</b><small>Debit Mastercard for your workforce</small></a></li>
+            <li><a href="#dashboard"><b>Company Dashboard</b><small>One platform. More control.</small></a></li>
+            <li><a href="#mobile-app"><b>Employee Mobile App</b><small>Balances, transactions and the card</small></a></li>
+          </ul>
+        </li>
+        <li><a href="#for-companies">For Companies</a></li>
+        <li><a href="#for-employees">For Employees</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="dd dd--right">
+          <button class="dd__toggle" aria-expanded="false">Log In <i class="chev" aria-hidden="true"></i></button>
+          <ul class="dd__panel">
+            <!-- both portals open the LiberPay app (the only one in the stores); Android phones get Google Play (src/main.js) -->
+            <li><a href="https://apps.apple.com/us/app/liberpay/id6756726622"><b>Company Portal</b><small>For employers and HR</small></a></li>
+            <li><a href="https://apps.apple.com/us/app/liberpay/id6756726622"><b>Employee Portal</b><small>For cardholders</small></a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn--primary nav__cta" href="#contact">Book a Demo <i class="dot" aria-hidden="true"></i></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ 2. INTRODUCING LIBERPAY — the card piece (pinned) ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="stage" id="stage">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <img class="hero__word" src="/img/logo-white-hd.png" alt="" aria-hidden="true" width="1360" height="370" />
+
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__status"><span>9:41</span><i class="phone__island"></i><span>●●● 5G</span></div>
+            <div class="app">
+              <div class="app__head app__in"><small>Hi, Jordan</small><b>Salary Card</b></div>
+              <div class="app__slot"></div>
+              <div class="app__info app__in">
+                <p class="app__name">LiberPay Salary Card · Debit Mastercard</p>
+                <small>Available balance</small>
+                <b class="app__limit">$1,248.50</b>
+                <span class="app__bar"><i></i></span>
+              </div>
+              <div class="app__actions app__in"><span>Card</span><span>Statements</span><span>Hours</span></div>
+              <ul class="app__list app__in">
+                <li><span>Salary payment · Employer</span><em class="in">+ 1,850.00</em></li>
+                <li><span>Grocery store</span><em>− 64.20</em></li>
+                <li><span>Fuel</span><em>− 38.75</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <canvas class="card3d" id="card3d" aria-hidden="true"></canvas>
+
+        <div class="hero__foot">
+          <div class="hero__left">
+            <p class="label">LiberPay · Salary distribution</p>
+            <h1 class="hero__lead" id="hero-title">More than a card.<br /><span class="muted">A smarter way to connect companies and employees.</span></h1>
+            <div class="ctas">
+              <a class="btn btn--primary" href="#contact">Book a Demo <i class="dot" aria-hidden="true"></i></a>
+              <a class="btn btn--ghost" href="#solutions">Explore Our Solutions</a>
+            </div>
+          </div>
+          <p class="hero__desc">LiberPay is a financial technology company reimagining how businesses pay, manage, and empower their workforce.</p>
+        </div>
+        <p class="hero__scroll" aria-hidden="true">Scroll <span id="scrollPct">0</span>%</p>
+
+        <div class="back__copy">
+          <div>
+            <h2 class="back__title">Built for businesses.<br />Designed for people.</h2>
+            <p class="back__text">Our platform connects employers and employees through modern salary distribution, digital payment management, and an intuitive financial experience.</p>
+          </div>
+          <ul class="specs">
+            <li>Salary distribution platform</li>
+            <li>Mastercard Salary Card</li>
+            <li>Company Dashboard + Mobile App</li>
+          </ul>
+        </div>
+
+        <div class="dock__copy">
+          <div class="dock__text">
+            <p class="label">Salary Card + Mobile App</p>
+            <h2 class="dock__title">From simplifying payday<br />to better financial experiences.</h2>
+          </div>
+          <ul class="specs dock__specs">
+            <li>Debit Mastercard acceptance</li>
+            <li>Contactless payments</li>
+            <li>Balances and transactions in the app</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. OUR SOLUTIONS ============ -->
+    <section class="solutions" id="solutions" aria-labelledby="sol-title">
+      <div class="wrap">
+        <p class="label">01 — Our solutions</p>
+        <div class="sec-head">
+          <h2 class="h2" id="sol-title">Everything your workforce needs for a better payment experience.</h2>
+          <p class="sec-head__p">One connected platform designed to simplify workforce payments, improve operational visibility, and empower employees.</p>
+        </div>
+        <div class="cols cols--4 draw">
+          <a class="col sol" href="#salary-distribution">
+            <p class="col__num">Solution 01</p>
+            <svg class="sol__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24M4 16h16M4 23h10"/><circle cx="25" cy="22" r="4"/></svg>
+            <h3>Salary Distribution</h3>
+            <p>Modernize the way your company distributes wages without replacing your existing payroll provider. Simplify the final step of payroll through a centralized digital payment platform.</p>
+            <span class="arrow">Explore Salary Distribution</span>
+          </a>
+          <a class="col sol" href="#salary-card">
+            <p class="col__num">Solution 02</p>
+            <svg class="sol__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><rect x="7" y="12" width="6" height="5" rx="1"/></svg>
+            <h3>LiberPay Salary Card</h3>
+            <p>Give employees a convenient way to receive wages, make everyday purchases, and access their available funds.</p>
+            <span class="arrow">Explore Salary Card</span>
+          </a>
+          <a class="col sol" href="#dashboard">
+            <p class="col__num">Solution 03</p>
+            <svg class="sol__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M11 28h10M9 17l5-5 4 3 5-6"/></svg>
+            <h3>Company Dashboard</h3>
+            <p>Manage employees, cards, payments, and salary distribution from one centralized platform with greater visibility and control.</p>
+            <span class="arrow">Explore Dashboard</span>
+          </a>
+          <a class="col sol" href="#mobile-app">
+            <p class="col__num">Solution 04</p>
+            <svg class="sol__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg>
+            <h3>Employee Mobile App</h3>
+            <p>Empower employees with access to balances, transactions, payment information, and Salary Card management.</p>
+            <span class="arrow">Explore Mobile App</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. PAYROLL ≠ SALARY DISTRIBUTION (pinned) ============ -->
+    <section class="compare" id="salary-distribution" aria-labelledby="cmp-title">
+      <div class="compare__inner">
+        <div class="compare__top">
+          <div>
+            <p class="label">02 — Salary distribution</p>
+            <h2 class="compare__title" id="cmp-title">Payroll <span class="neq">≠</span> Salary Distribution</h2>
+            <p class="compare__sub">Two different processes. One smarter way to pay your workforce.</p>
+          </div>
+          <p class="compare__desc">Payroll calculates what your employees should receive. Salary distribution determines how they receive it. LiberPay works alongside your existing payroll provider, helping your business simplify the final step of the payment process.</p>
+        </div>
+
+        <div class="compare__grid">
+          <div class="ledgerlist" data-side="payroll">
+            <p class="ledgerlist__head">Your existing payroll provider</p>
+            <ol>
+              <li><span>01</span>Calculates employee wages.</li>
+              <li><span>02</span>Calculates payroll taxes.</li>
+              <li><span>03</span>Manages deductions.</li>
+              <li><span>04</span>Determines final net pay.</li>
+            </ol>
+          </div>
+          <div class="compare__sign" aria-hidden="true">≠</div>
+          <div class="ledgerlist ledgerlist--lp" data-side="liberpay">
+            <p class="ledgerlist__head"><img src="/img/logo-white.png" alt="LiberPay" width="1360" height="370" /></p>
+            <ol>
+              <li><span>01</span>Distributes approved wages.</li>
+              <li><span>02</span>Manages employee Salary Cards.</li>
+              <li><span>03</span>Centralizes salary distribution.</li>
+              <li><span>04</span>Tracks payment activity.</li>
+              <li><span>05</span>Provides employees with access to available wages.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="compare__foot">
+          <p class="compare__close">No need to replace your payroll. <span class="muted">Keep your payroll. Change how you pay your workforce.</span></p>
+          <div class="providers">
+            <p class="providers__cap">Keep using the payroll system you already have, for example:</p>
+            <ul><li>ADP</li><li>Paychex</li><li>QuickBooks</li><li>Gusto</li><li>Paycor</li></ul>
+            <p class="providers__fine">Provider names are shown as examples of existing payroll systems only and do not imply a partnership, endorsement, or direct integration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. HOW LIBERPAY WORKS (pinned) ============ -->
+    <section class="flow" id="how-it-works" aria-labelledby="flow-title">
+      <div class="flow__inner">
+        <div class="flow__top">
+          <div>
+            <p class="label">03 — How LiberPay works</p>
+            <h2 class="flow__title" id="flow-title">Three simple steps.<br />A better payday.</h2>
+          </div>
+          <p class="flow__sub">Keep your payroll.<br />We simplify the distribution.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step is-active">
+            <p class="step__n">01</p>
+            <h3>Run your payroll as usual</h3>
+            <p>Your existing payroll provider calculates wages, taxes, deductions, and the final amount each employee should receive. There is no need to replace your existing payroll provider.</p>
+          </li>
+          <li class="step">
+            <p class="step__n">02</p>
+            <h3>Submit approved payment information</h3>
+            <p>Once payroll is approved, payment details, including the final amount each employee should receive, are submitted to LiberPay. LiberPay organizes the salary distribution process and provides the required funding file or instructions.</p>
+          </li>
+          <li class="step">
+            <p class="step__n">03</p>
+            <h3>Fund and pay your workforce</h3>
+            <p>Submit the funding file or instructions through your company's bank. Once funding is processed, wages are loaded directly onto each employee's LiberPay Salary Card.</p>
+          </li>
+        </ol>
+
+        <div class="rail" aria-label="Payment workflow">
+          <div class="rail__line"><i class="rail__fill" id="railFill"></i><i class="rail__marker" id="railMarker"></i></div>
+          <ol class="rail__nodes">
+            <li><i></i>Existing payroll provider</li>
+            <li><i></i>Approved net pay</li>
+            <li><i></i>LiberPay platform</li>
+            <li><i></i>Employer's bank funding</li>
+            <li><i></i>Employee Salary Card</li>
+          </ol>
+        </div>
+
+        <div class="flow__foot">
+          <p class="flow__close">Simple for businesses. <span class="muted">Convenient for employees.</span></p>
+          <a class="btn btn--ghost" href="#contact">See How LiberPay Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. COMPANY DASHBOARD ============ -->
+    <section class="dash" id="dashboard" aria-labelledby="dash-title">
+      <div class="wrap split">
+        <div class="split__text">
+          <p class="label">LiberPay for companies</p>
+          <h2 class="h2" id="dash-title">One platform.<br />More control.</h2>
+          <p class="lead">Centralized management for your salary distribution.</p>
+          <p>The LiberPay Company Dashboard gives businesses greater visibility into workforce payments. Manage employees, track payment activity, monitor distribution status, and access payment information — all from one centralized platform.</p>
+          <ul class="ticks ticks--2">
+            <li>Add and manage employees.</li>
+            <li>Manage employee Salary Cards.</li>
+            <li>Organize salary payments.</li>
+            <li>Monitor payment activity.</li>
+            <li>Track salary distribution status.</li>
+            <li>Access payment history.</li>
+            <li>Centralize workforce payment information.</li>
+            <li>Improve operational visibility and control.</li>
+          </ul>
+          <p class="closer">Your workforce. Your payments. Your control.<br /><span class="muted">Spend less time managing payments and more time growing your business.</span></p>
+          <a class="btn btn--primary" href="#contact">Request a Platform Demo <i class="dot" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="split__media">
+          <div class="laptop">
+            <div class="laptop__screen">
+              <!-- Swap for the official dashboard screenshot (sales presentation, p. 7):
+                   drop it at public/img/dashboard.png and it replaces the illustrative screen. -->
+              <img class="laptop__shot" src="%BASE_URL%img/dashboard.png" alt="LiberPay Company Dashboard" onerror="this.remove()" />
+              <div class="dashui" aria-hidden="true">
+                <aside class="dashui__side">
+                  <img src="/img/symbol.png" alt="" />
+                  <span class="on">Overview</span><span>Employees</span><span>Salary Cards</span><span>Payments</span><span>History</span>
+                </aside>
+                <div class="dashui__main">
+                  <div class="dashui__top"><b>Salary distribution</b><em>Distributed</em></div>
+                  <div class="dashui__stats">
+                    <div><small>Employees</small><b>48</b></div>
+                    <div><small>Active cards</small><b>46</b></div>
+                    <div><small>This run</small><b>$96,210.55</b></div>
+                  </div>
+                  <ul class="dashui__rows">
+                    <li><span>Employee 01</span><span>•••• 0000</span><span>$1,850.00</span><em>Loaded</em></li>
+                    <li><span>Employee 02</span><span>•••• 0000</span><span>$2,120.40</span><em>Loaded</em></li>
+                    <li><span>Employee 03</span><span>•••• 0000</span><span>$1,612.75</span><em>Loaded</em></li>
+                    <li><span>Employee 04</span><span>•••• 0000</span><span>$1,980.00</span><em class="p">Pending</em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+          <p class="callout c1"><i class="dot"></i>Manage employees</p>
+          <p class="callout c2"><i class="dot"></i>Track distribution status</p>
+          <p class="callout c3"><i class="dot"></i>Payment history</p>
+          <p class="illus">Illustrative screen · sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. LIBERPAY SALARY CARD ============ -->
+    <section class="cardsec" id="salary-card" aria-labelledby="card-title">
+      <div class="wrap split split--rev">
+        <div class="split__media cardshow" id="cardShow">
+          <div class="cardshow__ring" aria-hidden="true"></div>
+          <img class="cardshow__img" src="/img/card-front.png?v=e1d6ff8a" alt="The black LiberPay Salary Card, Debit Mastercard" width="1712" height="1080" loading="lazy" />
+        </div>
+        <div class="split__text">
+          <p class="label">LiberPay Salary Card</p>
+          <h2 class="h2" id="card-title">More than a paycheck.<br />More freedom.</h2>
+          <p class="lead">Your salary. Your freedom.</p>
+          <p>The LiberPay Salary Card gives employees a modern and convenient way to receive and access their wages. Shop online, make everyday purchases, and access available funds wherever eligible Debit Mastercard transactions are accepted.</p>
+          <p class="muted">A simpler alternative to traditional paper paychecks, designed for today's workforce. No traditional bank account is required, subject to applicable eligibility and enrollment requirements.</p>
+          <dl class="feats">
+            <div><dt>Everyday purchases</dt><dd>Use the card for eligible purchases at physical and online stores.</dd></div>
+            <div><dt>Contactless payments</dt><dd>Convenient contactless payments at participating merchants.</dd></div>
+            <div><dt>ATM access</dt><dd>Access available funds through eligible ATMs, when enabled, subject to applicable fees and limits.</dd></div>
+            <div><dt>Mastercard acceptance</dt><dd>Use the card wherever eligible Debit Mastercard transactions are accepted.</dd></div>
+            <div><dt>Mastercard benefits</dt><dd>Access applicable Mastercard benefits, subject to program availability and terms.</dd></div>
+            <div><dt>Financial accessibility</dt><dd>A convenient payment option without requiring a traditional bank account.</dd></div>
+          </dl>
+          <p class="closer">A better way to receive, access, and manage your wages.</p>
+          <a class="btn btn--ghost" href="#contact">Discover the Salary Card</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. EMPLOYEE MOBILE APP ============ -->
+    <section class="appsec" id="mobile-app" aria-labelledby="app-title">
+      <div class="wrap split">
+        <div class="split__text">
+          <p class="label">LiberPay mobile app</p>
+          <h2 class="h2" id="app-title">Your money.<br />Your control.</h2>
+          <p class="lead">A financial experience built around your everyday life.</p>
+          <p>The LiberPay Mobile App connects employees to their wages, transactions, and Salary Cards through one intuitive digital experience — everything they need to access and manage their payment information, in one place.</p>
+          <ul class="screens-nav" role="tablist" aria-label="App screens">
+            <li><button role="tab" aria-selected="true" data-screen="0">View available balances</button></li>
+            <li><button role="tab" aria-selected="false" data-screen="1">Track salary payments from employers</button></li>
+            <li><button role="tab" aria-selected="false" data-screen="2">Access transaction history and statements</button></li>
+            <li><button role="tab" aria-selected="false" data-screen="3">Manage the LiberPay Salary Card</button></li>
+            <li><button role="tab" aria-selected="false" data-screen="4">View reported working hours, where available</button></li>
+          </ul>
+          <p class="closer">Stay connected to your money, wherever life takes you.</p>
+          <div class="ctas"><a class="btn btn--primary" data-store="ios" href="https://apps.apple.com/us/app/liberpay/id6756726622">Download on the App Store</a> <a class="btn btn--ghost" data-store="android" href="https://play.google.com/store/apps/details?id=co.liberpay">Get it on Google Play</a></div>
+        </div>
+
+        <div class="split__media appshow">
+          <div class="phone phone--static" aria-hidden="true">
+            <div class="phone__screen">
+              <div class="phone__status"><span>9:41</span><i class="phone__island"></i><span>●●● 5G</span></div>
+              <div class="scr is-on">
+                <div class="app__head"><small>Hi, Jordan</small><b>Balance</b></div>
+                <small class="scr__k">Available balance</small>
+                <b class="scr__big">$1,248.50</b>
+                <span class="app__bar"><i style="transform:scaleX(1)"></i></span>
+                <img class="scr__card" src="/img/card-front.png?v=e1d6ff8a" alt="" />
+                <div class="app__actions"><span>Card</span><span>Statements</span><span>Hours</span></div>
+              </div>
+              <div class="scr">
+                <div class="app__head"><small>Employer</small><b>Salary payments</b></div>
+                <ul class="app__list">
+                  <li><span>Salary payment · Nov 28</span><em class="in">+ 1,850.00</em></li>
+                  <li><span>Salary payment · Nov 14</span><em class="in">+ 1,850.00</em></li>
+                  <li><span>Salary payment · Oct 31</span><em class="in">+ 1,792.40</em></li>
+                  <li><span>Salary payment · Oct 17</span><em class="in">+ 1,850.00</em></li>
+                </ul>
+              </div>
+              <div class="scr">
+                <div class="app__head"><small>November</small><b>Transactions</b></div>
+                <ul class="app__list">
+                  <li><span>Grocery store</span><em>− 64.20</em></li>
+                  <li><span>Fuel</span><em>− 38.75</em></li>
+                  <li><span>Salary payment · Employer</span><em class="in">+ 1,850.00</em></li>
+                  <li><span>Pharmacy</span><em>− 12.90</em></li>
+                  <li><span>Online store</span><em>− 41.30</em></li>
+                </ul>
+                <p class="scr__link">Statements →</p>
+              </div>
+              <div class="scr">
+                <div class="app__head"><small>Salary Card</small><b>Manage card</b></div>
+                <img class="scr__card scr__card--big" src="/img/card-front.png?v=e1d6ff8a" alt="" />
+                <ul class="app__list">
+                  <li><span>Card details</span><em>›</em></li>
+                  <li><span>Card settings</span><em>›</em></li>
+                  <li><span>Account activity</span><em>›</em></li>
+                </ul>
+              </div>
+              <div class="scr">
+                <div class="app__head"><small>This pay period</small><b>Working hours</b></div>
+                <b class="scr__big">76.5 h</b>
+                <small class="scr__k">Reported by your employer</small>
+                <ul class="app__list">
+                  <li><span>Week of Nov 17</span><em>38.0 h</em></li>
+                  <li><span>Week of Nov 10</span><em>38.5 h</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="illus">Illustrative screens · sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. BENEFITS ============ -->
+    <section class="benefits" id="benefits" aria-labelledby="ben-title">
+      <div class="wrap">
+        <p class="label">04 — Benefits</p>
+        <div class="sec-head">
+          <h2 class="h2" id="ben-title">Better for your business.<br />Better for your people.</h2>
+          <p class="sec-head__p">LiberPay creates a more connected payment experience by helping businesses simplify salary distribution while providing employees with convenient access to their wages.</p>
+        </div>
+        <div class="cols cols--2 draw">
+          <div class="col" id="for-companies">
+            <p class="col__num">For companies</p>
+            <h3 class="h3">Simplify operations. <span class="muted">Gain more control.</span></h3>
+            <ul class="ticks">
+              <li>Keep your existing payroll provider.</li>
+              <li>Reduce manual payment processes.</li>
+              <li>Potentially lower salary distribution costs.</li>
+              <li>Centralize workforce payments.</li>
+              <li>Reduce reliance on paper checks.</li>
+              <li>Improve payment visibility and operational control.</li>
+              <li>Manage employee Salary Cards.</li>
+              <li>Simplify payments for distributed workforces.</li>
+              <li>Support workforce financial inclusion.</li>
+              <li>Improve the employee payment experience.</li>
+            </ul>
+            <a class="arrow" href="#contact">Discover LiberPay for Companies</a>
+          </div>
+          <div class="col" id="for-employees">
+            <p class="col__num">For employees</p>
+            <h3 class="h3">More convenience. <span class="muted">More financial accessibility.</span></h3>
+            <ul class="ticks">
+              <li>Convenient access to available wages.</li>
+              <li>No traditional bank account required, subject to eligibility.</li>
+              <li>Everyday purchasing flexibility.</li>
+              <li>Access balances and transaction information.</li>
+              <li>Manage Salary Cards through the mobile app.</li>
+              <li>Reduce reliance on check-cashing services.</li>
+              <li>Access eligible Mastercard benefits.</li>
+              <li>Enjoy a modern digital payment experience.</li>
+            </ul>
+            <a class="arrow" href="#mobile-app">Discover LiberPay for Employees</a>
+          </div>
+        </div>
+        <p class="statement">Better payments. Stronger businesses. <span class="grad">Empowered employees.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ INDUSTRIES ============ -->
+    <section class="industries" id="industries" aria-labelledby="ind-title">
+      <div class="wrap">
+        <p class="label">05 — Industries</p>
+        <div class="sec-head">
+          <h2 class="h2" id="ind-title">Built for the industries that keep America moving.</h2>
+          <p class="sec-head__p"><b>Modern workforce payment solutions for businesses of all sizes.</b> From small businesses to growing enterprises, LiberPay helps companies simplify salary distribution and improve the payment experience across a wide range of industries.</p>
+        </div>
+        <ul class="ind">
+          <li><a href="#contact" data-industry="Construction"><span class="ind__n">01</span><b>Construction</b><span class="ind__d">Simplify salary distribution for contractors, construction companies, and field-based workforces.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Restaurants &amp; Food Services"><span class="ind__n">02</span><b>Restaurants &amp; Food Services</b><span class="ind__d">A more convenient payment experience for restaurant employees, kitchen teams, and food service professionals.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Hospitality"><span class="ind__n">03</span><b>Hospitality</b><span class="ind__d">Streamline workforce payments for hotels, resorts, and hospitality businesses.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Cleaning &amp; Facility Services"><span class="ind__n">04</span><b>Cleaning &amp; Facility Services</b><span class="ind__d">Manage workforce payments across multiple locations through one centralized platform.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Logistics &amp; Transportation"><span class="ind__n">05</span><b>Logistics &amp; Transportation</b><span class="ind__d">Simplify salary distribution for mobile, distributed, and operational workforces.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Staffing Agencies"><span class="ind__n">06</span><b>Staffing Agencies</b><span class="ind__d">Support dynamic workforces with centralized and flexible salary distribution.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Healthcare"><span class="ind__n">07</span><b>Healthcare</b><span class="ind__d">Create a better payment experience for healthcare professionals and support teams.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Manufacturing"><span class="ind__n">08</span><b>Manufacturing</b><span class="ind__d">Modernize workforce payments for factories, production facilities, and industrial operations.</span><span class="ind__go">Talk to us</span></a></li>
+          <li><a href="#contact" data-industry="Security Services"><span class="ind__n">09</span><b>Security Services</b><span class="ind__d">Simplify salary distribution for security professionals working across multiple locations.</span><span class="ind__go">Talk to us</span></a></li>
+        </ul>
+        <div class="ind__foot">
+          <p class="statement statement--sm">Different industries. <span class="muted">One smarter way to pay your workforce.</span></p>
+          <a class="btn btn--primary" href="#contact">Find the Right Solution for Your Business <i class="dot" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Brand film (source: video2liberpay.mp4, encoded to public/video/) ============ -->
+    <section class="film" id="film" aria-label="LiberPay film">
+      <div class="wrap">
+        <div class="film__bar">
+          <p class="label">LiberPay — Film</p>
+          <p class="label film__time">0:56</p>
+        </div>
+        <figure class="film__frame" id="filmFrame">
+          <video class="film__video" id="filmVideo" muted loop playsinline preload="none"
+                 poster="/video/liberpay-film-poster.jpg" aria-label="LiberPay brand film">
+            <source src="/video/liberpay-film-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+            <source src="/video/liberpay-film-1080.mp4" type="video/mp4" />
+          </video>
+          <button class="film__play" id="filmPlay" type="button">
+            <span class="film__icon" aria-hidden="true"></span>
+            <span>Watch the film <em>with sound</em></span>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div class="faq__head">
+          <p class="label">06 — FAQ</p>
+          <h2 class="h2" id="faq-title">Have questions?<br />We have answers.</h2>
+          <p class="sec-head__p">Everything you need to know about LiberPay and workforce payments.</p>
+          <div class="faq__cta">
+            <p>Still have questions?</p>
+            <a class="btn btn--ghost" href="#contact">Talk to Our Team</a>
+          </div>
+        </div>
+        <div class="acc" id="acc">
+          <div class="acc__item"><h3><button aria-expanded="false">What is LiberPay?</button></h3><div class="acc__a"><div><p>LiberPay is a financial technology company specializing in salary distribution and workforce payment solutions through a centralized company dashboard, a Mastercard Salary Card, and an employee mobile application.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Is LiberPay a payroll provider?</button></h3><div class="acc__a"><div><p>LiberPay currently focuses on salary distribution and workforce payment management. Our platform works alongside your existing payroll provider to simplify how approved wages are distributed to employees.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Do I need to change my current payroll provider?</button></h3><div class="acc__a"><div><p>No. You can keep your existing payroll provider and use LiberPay to distribute approved employee wages.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Do employees need a traditional bank account?</button></h3><div class="acc__a"><div><p>No traditional bank account is required to use the LiberPay Salary Card, subject to applicable eligibility and enrollment requirements.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">How do employees receive their wages?</button></h3><div class="acc__a"><div><p>After payroll is approved, the employer submits payment information to LiberPay and completes the required funding process. Once funding is processed, wages are loaded onto employees' LiberPay Salary Cards.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Where can employees use their LiberPay Salary Card?</button></h3><div class="acc__a"><div><p>Employees can use their Salary Card for eligible purchases at physical and online stores wherever Debit Mastercard is accepted, subject to applicable cardholder terms.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Can employees withdraw cash?</button></h3><div class="acc__a"><div><p>ATM withdrawals may be available depending on the card program, applicable fees, and withdrawal limits.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Can employers track salary payments?</button></h3><div class="acc__a"><div><p>Yes. The LiberPay Company Dashboard allows employers to manage employees, monitor payment activity, track distribution status, and access payment information.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Is there a mobile application for employees?</button></h3><div class="acc__a"><div><p>Yes. The LiberPay Mobile App allows employees to view available balances, access transaction information, manage their Salary Cards, and track account activity.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Are there any fees?</button></h3><div class="acc__a"><div><p>Applicable fees depend on the services and card program. Contact the LiberPay team or review the applicable fee disclosures for additional information.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">Are employees required to use the LiberPay Salary Card?</button></h3><div class="acc__a"><div><p>No. Employers must provide applicable alternative payment options and comply with federal and state wage payment requirements.</p></div></div></div>
+          <div class="acc__item"><h3><button aria-expanded="false">How can my company get started?</button></h3><div class="acc__a"><div><p>Schedule a demonstration with our team. We will introduce you to the LiberPay platform, explain the onboarding process, and help your company get started.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALL TO ACTION ============ -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="wrap cta__inner">
+        <h2 class="cta__title" id="cta-title">Ready to transform the way you pay your workforce?</h2>
+        <p>Discover how LiberPay can simplify your payment operations and create a better financial experience for your employees.</p>
+        <p class="cta__strong">Keep your payroll. Modernize your salary distribution.</p>
+        <div class="ctas">
+          <a class="btn btn--primary" href="#contact">Schedule a Demo <i class="dot" aria-hidden="true"></i></a>
+          <a class="btn btn--ghost" href="#contact">Talk to Our Team</a>
+        </div>
+        <p class="cta__brand">Better payments. Stronger businesses. Empowered employees.</p>
+      </div>
+    </section>
+
+    <!-- ============ LEAD GENERATION FORM ============ -->
+    <section class="contact" id="contact" aria-labelledby="form-title">
+      <div class="wrap contact__grid">
+        <div class="contact__aside">
+          <p class="label">07 — Contact</p>
+          <h2 class="h2" id="form-title">Let's talk about your workforce.</h2>
+          <p class="sec-head__p">Discover what LiberPay can do for your business. Complete the form below, and our team will contact you.</p>
+          <ul class="contact__info">
+            <li><small>Email</small><a href="mailto:contact@liberpay.co">contact@liberpay.co</a></li>
+            <li><small>Phone</small><a href="tel:+17606834986">+1 (760) 683-4986</a></li>
+            <li><small>Location</small><span>California, United States</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="formCard">
+          <form id="leadForm" novalidate>
+            <div class="grid2">
+              <div class="fld"><label for="f-first">First Name <i>*</i></label><input id="f-first" name="firstName" autocomplete="given-name" required maxlength="59" /><p class="err" id="e-first">Please enter your first name.</p></div>
+              <div class="fld"><label for="f-last">Last Name <i>*</i></label><input id="f-last" name="lastName" autocomplete="family-name" required maxlength="60" /><p class="err">Please enter your last name.</p></div>
+              <div class="fld"><label for="f-email">Business Email <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" /><p class="err">Please enter a valid business email.</p></div>
+              <div class="fld"><label for="f-company">Company Name <i>*</i></label><input id="f-company" name="company" autocomplete="organization" required maxlength="120" /><p class="err">Please enter your company name.</p></div>
+              <div class="fld"><label for="f-phone">Phone Number <i>*</i></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" pattern="[0-9+()\-. ]{7,30}" /><p class="err">Please enter a valid phone number.</p></div>
+              <div class="fld"><label for="f-title">Job Title</label><input id="f-title" name="jobTitle" autocomplete="organization-title" maxlength="120" /></div>
+              <div class="fld"><label for="f-size">Number of Employees</label>
+                <select id="f-size" name="employees">
+                  <option value="">Select</option>
+                  <option>1–10 employees</option><option>11–50 employees</option><option>51–100 employees</option>
+                  <option>101–250 employees</option><option>251–500 employees</option><option>501–1,000 employees</option><option>1,000+ employees</option>
+                </select></div>
+              <div class="fld"><label for="f-industry">Industry</label>
+                <select id="f-industry" name="industry">
+                  <option value="">Select</option>
+                  <option>Construction</option><option>Restaurants &amp; Food Services</option><option>Hospitality</option>
+                  <option>Cleaning &amp; Facility Services</option><option>Logistics &amp; Transportation</option><option>Staffing Agencies</option>
+                  <option>Healthcare</option><option>Manufacturing</option><option>Security Services</option><option>Other</option>
+                </select></div>
+              <div class="fld"><label for="f-method">Current Employee Payment Method</label>
+                <select id="f-method" name="paymentMethod">
+                  <option value="">Select</option>
+                  <option>Direct Deposit / ACH</option><option>Paper Checks</option><option>Payroll Cards</option><option>Multiple Payment Methods</option><option>Other</option>
+                </select></div>
+              <div class="fld"><label for="f-provider">Current Payroll Provider</label>
+                <select id="f-provider" name="payrollProvider">
+                  <option value="">Select</option>
+                  <option>ADP</option><option>Paychex</option><option>QuickBooks</option><option>Gusto</option><option>Paycor</option><option>Other</option><option>No Payroll Provider</option>
+                </select></div>
+              <div class="fld"><label for="f-location">Company Location <i>*</i></label><input id="f-location" name="location" autocomplete="address-level2" required maxlength="120" /><p class="err">Please enter your company location.</p></div>
+              <div class="fld full"><label for="f-info">Additional Information</label><textarea id="f-info" name="message" rows="4" maxlength="2000"></textarea></div>
+              <!-- Client-side honeypot; confirmation requires backend acceptance. -->
+              <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
+              <div class="fld full consent">
+                <input type="checkbox" id="f-consent" name="consent" required />
+                <label for="f-consent">I acknowledge the LiberPay <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> and agree to be contacted regarding my request.</label>
+                <p class="err">Please confirm to continue.</p>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Request a Demo <i class="dot" aria-hidden="true"></i></button>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <p class="form-fine">Please do not include banking information, Social Security numbers, or other sensitive financial information.</p>
+          </form>
+          <div class="form-ok" id="formOk" tabindex="-1" hidden>
+            <img src="/img/symbol.png" alt="" width="404" height="370" />
+            <h3>Thank you for your interest in LiberPay!</h3>
+            <p>Your request has been received. Our team will contact you to discuss how LiberPay can support your business.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 6. FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="/img/logo-white.png" alt="LiberPay" width="1360" height="370" />
+          <p>Built for businesses.<br /><span class="muted">Designed for people.</span></p>
+          <div class="stores">
+            <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=co.liberpay" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+            <a class="store" data-store="ios" href="https://apps.apple.com/us/app/liberpay/id6756726622" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          </div>
+          <ul class="social">
+            <li><a href="https://www.linkedin.com/company/liberpay-corporate/" target="_blank" rel="noopener" aria-label="LiberPay on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21H9z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/liberpaycorporate/" target="_blank" rel="noopener" aria-label="LiberPay on Instagram"><svg class="ig" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle class="ig-dot" cx="17.3" cy="6.7" r="1.15"/></svg></a></li>
+            <li><a href="https://wa.me/message/4TUASVREKNT4J1" target="_blank" rel="noopener" aria-label="LiberPay on WhatsApp Business"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 01-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.17.04-.31-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 00-.67.31 2.8 2.8 0 00-.87 2.08 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg></a></li>
+          </ul>
+        </div>
+        <nav class="footer__cols" aria-label="Footer">
+          <div><h4>Solutions</h4><ul>
+            <li><a href="#salary-distribution">Salary Distribution</a></li><li><a href="#salary-card">LiberPay Salary Card</a></li>
+            <li><a href="#dashboard">Company Dashboard</a></li><li><a href="#mobile-app">Employee Mobile App</a></li></ul></div>
+          <div><h4>Explore</h4><ul>
+            <li><a href="#home">Home</a></li><li><a href="#for-companies">For Companies</a></li><li><a href="#for-employees">For Employees</a></li>
+            <li><a href="#industries">Industries</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+          <div><h4>Account Access</h4><ul>
+            <li><a href="https://apps.apple.com/us/app/liberpay/id6756726622">Company Portal</a></li><li><a href="https://apps.apple.com/us/app/liberpay/id6756726622">Employee Portal</a></li></ul></div>
+          <div><h4>Legal</h4><ul>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="#" data-pending="terms-url">Terms of Use</a></li>
+            <li><a href="#" data-pending="cardholder-agreement-url">Cardholder Agreement</a></li><li><a href="#" data-pending="fee-schedule-url">Fee Schedule</a></li></ul></div>
+          <div><h4>Contact</h4><ul class="footer__contact">
+            <li><a href="https://www.liberpay.co">www.liberpay.co</a></li>
+            <li><a href="mailto:contact@liberpay.co">contact@liberpay.co</a></li>
+            <li><a href="tel:+17606834986">+1 (760) 683-4986</a></li>
+            <li><span>California, United States</span></li></ul></div>
+        </nav>
+      </div>
+
+      <div class="footer__legal">
+        <p>LiberPay is a financial technology company, not a bank. Card services are subject to applicable cardholder agreements, eligibility requirements, and fees.</p>
+        <!-- Issuer disclosure as currently published on liberpay.co — confirm the final wording with the issuing bank and program partners before launch. -->
+        <div class="footer__issuer">
+          <div class="footer__marks">
+            <!-- Mastercard symbol (official colors and geometry) -->
+            <svg class="mark-mc" viewBox="0 0 152 94" role="img" aria-label="Mastercard"><circle cx="47" cy="47" r="47" fill="#EB001B"/><circle cx="105" cy="47" r="47" fill="#F79E1B"/><path d="M76 10.01A47 47 0 0 1 76 83.99A47 47 0 0 1 76 10.01Z" fill="#FF5F00"/></svg>
+            <!-- Sunrise Banks logo, cut from the bank's own site header (dark-blue artwork, so it sits on a light chip); swap for the official file when the bank sends one -->
+            <span class="mark-sunrise"><img src="/img/sunrise-banks.png" alt="Sunrise Banks" width="470" height="118" loading="lazy" /></span>
+          </div>
+          <p>The LiberPay Salary Cards are issued by Sunrise Banks N.A., Member FDIC, pursuant to a license from Mastercard International Incorporated. This card may be used everywhere Debit Mastercard is accepted. Mastercard and the circles design are registered trademarks of Mastercard International Incorporated. Use of this card constitutes acceptance of the terms and conditions stated in the Cardholder Agreement.</p>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__copy">© 2026 LiberPay LLC. All rights reserved.</p>
+          <div class="langs" data-lang-switch role="group" aria-label="Language"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__wordwrap" aria-hidden="true"><div class="footer__word"><img class="footer__logo" src="/img/logo-white-hd.png" alt="" width="1360" height="370" /><div class="footer__metal" id="footerMetal"></div></div></div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

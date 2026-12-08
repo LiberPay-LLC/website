@@ -3,7 +3,7 @@ import smtplib
 import threading
 import hashlib
 from email.message import EmailMessage
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 import json
 import urllib.request
 import urllib.error
@@ -27,7 +27,7 @@ EMAIL_LOGO_URL = (
 )
 
 TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), 'templates')
-env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
+env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(['html']))
 
 ASSETS_DIR = os.path.join(os.path.dirname(__file__), 'assets')
 LOGO_FILENAME = 'logo-full-name-no-background.png'
@@ -256,7 +256,8 @@ def send_contact_emails(contact_data, customer_id):
     # Team notification
     team_subject = 'New Contact Lead'
     team_context = {k: contact_data.get(k, '') for k in [
-        'name', 'company_name', 'phone', 'email', 'industry', 'employee_count', 'location']}
+        'name', 'company_name', 'phone', 'email', 'industry', 'employee_count', 'location',
+        'job_title', 'payment_method', 'payroll_provider', 'message', 'consent']}
     send_email_with_template(
         subject=team_subject,
         to_email=TEAM_EMAIL,
@@ -264,4 +265,4 @@ def send_contact_emails(contact_data, customer_id):
         context=team_context,
         email_type='team_notification',
         customer_id=customer_id
-    ) 
+    )

@@ -1,0 +1,37 @@
+.flow__inner { min-height: 100vh; min-height: 100svh; padding: calc(var(--nav-h) + 28px) var(--gutter) 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; max-width: 1560px; margin: 0 auto; }
+.flow__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.flow__title { font: 500 clamp(38px, 4.6vw, 74px)/1.02 var(--font-text); letter-spacing: -0.05em; }
+.flow__sub { font: 400 14px/1.5 var(--font-mono); color: var(--muted); text-align: right; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 56px); }
+.step { opacity: 0.28; transition: opacity 0.5s var(--ease); }
+.step.is-active, .step.is-done { opacity: 1; }
+.step.is-done { opacity: 0.55; }
+.step__n { font: 300 clamp(54px, 6vw, 96px)/1 var(--font-text); color: var(--word); letter-spacing: -0.04em; margin-bottom: 20px; }
+.step.is-active .step__n { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.step h3 { font: 500 clamp(19px, 1.55vw, 24px)/1.25 var(--font-text); letter-spacing: -0.025em; margin-bottom: 12px; }
+.step p { font-size: 15px; color: var(--muted); }
+.rail__line { position: relative; height: 1px; background: var(--line); margin: 0 1% 0; }
+.rail__fill { position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); }
+.rail__marker { position: absolute; top: -5px; left: 0; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(57, 60, 225, 0.35), 0 0 18px rgba(57, 60, 225, 0.9); }
+.rail__nodes { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: -5px; }
+.rail__nodes li { position: relative; padding-top: 26px; font: 400 13px/1.35 var(--font-mono); color: var(--muted); transition: color 0.4s; }
+.rail__nodes li:nth-child(1) { text-align: left; }
+.rail__nodes li:nth-child(2), .rail__nodes li:nth-child(3), .rail__nodes li:nth-child(4) { text-align: center; }
+.rail__nodes li:nth-child(5) { text-align: right; }
+.rail__nodes i { position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--muted); }
+.rail__nodes li:nth-child(1) i { left: 1%; } .rail__nodes li:nth-child(5) i { right: 1%; }
+.rail__nodes li:nth-child(2) i, .rail__nodes li:nth-child(3) i, .rail__nodes li:nth-child(4) i { left: 50%; margin-left: -4px; }
+.rail__nodes li.on { color: var(--ink); }
+.rail__nodes li.on i { border-color: var(--accent-text); background: var(--accent); }
+.flow__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.flow__close { font: 500 clamp(21px, 1.9vw, 30px)/1.2 var(--font-text); letter-spacing: -0.035em; }
+
+@media (max-width: 900px) {
+  .flow__top { flex-direction: column; align-items: flex-start; }
+  .flow__sub { text-align: left; }
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .step { display: none; }
+  .step.is-active { display: block; }
+  .step__n { font-size: 56px; margin-bottom: 10px; }
+  .rail__nodes li { font-size: 10.5px; padding-top: 20px; }
+}

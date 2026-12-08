@@ -12,7 +12,10 @@ class SupabaseSchemaMissingError(Exception):
     pass
 
 def upsert_customer(contact_data):
-    customer_data = contact_data.copy()
+    # Extra form details are retained in notification/email logs, not customer columns.
+    customer_data = {key: contact_data[key] for key in (
+        'name', 'company_name', 'phone', 'email', 'industry', 'employee_count', 'location'
+    )}
     customer_data['status'] = 'lead'
 
     try:
