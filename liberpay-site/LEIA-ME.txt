@@ -9,7 +9,9 @@ Como publicar:
 Origem: https://liberpay-site-pro.netlify.app (baixado em 2026-12-12)
 
 Publicacao neste repositorio:
-- GitHub Actions copia index.html, favicon.ico e assets/ para /test-site/.
-- O site principal continua no frontend/.
+- GitHub Actions publica este site na raiz de https://liberpay.co/.
+- scripts/assemble_site.py preserva /privacy-policy/ usando o build de frontend/.
+- /test-site/ permanece disponivel com noindex; a pagina principal permite indexacao.
+- Para preparar localmente: npm --prefix frontend run build e python scripts/assemble_site.py.
 - O formulario usa https://liberpay-website-backend.onrender.com/api/contacts.
 - Localizacao e setor ausentes sao enviados como Not provided, mantendo compatibilidade com o backend.
