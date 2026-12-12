@@ -1,0 +1,58 @@
+/* Keep the final hero text beside the device throughout the docking animation. */
+@media (min-width: 721px) {
+  #stage {
+    --dock-phone-height: min(74svh, 760px);
+    --dock-phone-width: calc(var(--dock-phone-height) * .49);
+    --dock-gap: clamp(32px, 5vw, 80px);
+  }
+
+  #stage > .phone {
+    --ph: var(--dock-phone-height);
+    left: calc(100% - var(--gutter) - var(--dock-phone-width));
+  }
+
+  #stage .dock__copy {
+    right: calc(var(--gutter) + var(--dock-phone-width) + var(--dock-gap));
+  }
+
+  #stage .dock__text {
+    min-width: 0;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 720px) {
+  #stage > .phone {
+    top: max(33svh, calc(var(--nav-h) + 190px));
+  }
+}
+
+/* Consistent breathing room between content lists and their calls to action. */
+.split__text > .btn,
+.split__text > .ctas {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+/* Define the complete background in both states so earlier shorthand rules
+   cannot remove the blue fill while its size is being animated. */
+.btn--primary {
+  background: linear-gradient(#393ce1, #393ce1) left center / 0% 100% no-repeat var(--ink);
+  color: #fff;
+  transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: linear-gradient(#393ce1, #393ce1) left center / 100% 100% no-repeat var(--ink);
+  color: #fff;
+}
+
+.industries .btn--primary:focus-visible {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary {
+    transition: none;
+  }
+}
