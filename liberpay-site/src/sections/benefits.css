@@ -1,6 +1,0 @@
-.benefits { padding: clamp(110px, 16vh, 190px) 0; }
-.benefits .h3 { margin-bottom: 4px; }
-.benefits .col { padding-bottom: 10px; }
-.benefits .col:first-child { padding-right: clamp(24px, 4vw, 70px); }
-.benefits .col:last-child { padding-left: clamp(24px, 4vw, 70px); }
-@media (max-width: 720px) { .benefits .col:first-child, .benefits .col:last-child { padding: 30px 0 10px; } }

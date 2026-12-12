@@ -1,0 +1,15 @@
+LiberPay - site estatico
+
+Como publicar:
+- Site 100% estatico (HTML + imagens). Nao precisa de build nem de servidor.
+- Envie todo o conteudo desta pasta (index.html, favicon.ico e a pasta assets/) para a raiz do servidor/hospedagem.
+- Netlify: arraste a pasta em app.netlify.com/drop ou use 'netlify deploy --prod --dir=.'
+- Mantenha a estrutura de pastas (as imagens sao referenciadas como assets/...).
+
+Origem: https://liberpay-site-pro.netlify.app (baixado em 2026-12-12)
+
+Publicacao neste repositorio:
+- GitHub Actions copia index.html, favicon.ico e assets/ para /test-site/.
+- O site principal continua no frontend/.
+- O formulario usa https://liberpay-website-backend.onrender.com/api/contacts.
+- Localizacao e setor ausentes sao enviados como Not provided, mantendo compatibilidade com o backend.
